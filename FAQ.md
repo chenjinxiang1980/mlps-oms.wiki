@@ -12,12 +12,12 @@ sudo bash install.sh --reinstall
 sudo bash deploy/upgrade/upgrade.sh --to <目标版本>
 ```
 
-不要直接 `rm -rf /opt/mlps-oms` 后重装：旧 MySQL 数据卷还在，旧库口令与新 `.env` 不一致，会出现“装完却登不上”。
+不要直接 `rm -rf /opt/hospital-oms` 后重装：旧 MySQL 数据卷还在，旧库口令与新 `.env` 不一致，会出现“装完却登不上”。
 
 ## 装完登录提示账号或密码错误
 
 1. 确认使用的是安装结束打印的 `admin` / `platformadmin` 初始口令；
-2. 口令在 `/opt/mlps-oms/.env`（权限 600），字段为 `ADMIN_INIT_PASSWORD` / `PLATFORMADMIN_INIT_PASSWORD`；
+2. 口令在 `/opt/hospital-oms/.env`（权限 600），字段为 `ADMIN_INIT_PASSWORD` / `PLATFORMADMIN_INIT_PASSWORD`；
 3. 若字段已为空，说明首次登录已改密，原初始口令失效；
 4. 若确实遗忘，走“重置管理员口令”流程（见下方）。
 

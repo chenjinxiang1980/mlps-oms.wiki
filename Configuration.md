@@ -3,7 +3,7 @@
 配置来源为安装目录下的 `.env`（权限 600）。修改后需重启应用容器：
 
 ```bash
-cd /opt/mlps-oms
+cd /opt/hospital-oms
 docker compose --env-file .env up -d --force-recreate app
 ```
 
@@ -139,6 +139,15 @@ docker compose --env-file .env up -d --force-recreate app
 ### 深信服 SIP 主动拉取（已停用，兼容保留）
 
 改用 Syslog 接收后不再启动拉取调度；`SIP_ENABLED`、`SIP_API_BASE`、`SIP_API_USERNAME/PASSWORD`、`SIP_PLATFORM_NAME`、`SIP_PAGE_SIZE` 等配置仅为兼容保留，勿在新部署中启用。
+
+## AI 助手（1.5.3+）
+
+AI 助手由外部 Ollama / OpenAI 兼容模型服务提供，本系统不内置模型或推理服务。模型地址、模型名、向量模型、超时、并发、开关与检索参数在「系统设置 → AI 助手配置」页维护（持久化到 `settings` 表 `ai.config`，仅平台管理员与计算机信息中心负责人可改，改动写审计），无需写入 `.env`。
+
+| 变量 | 默认 | 说明 |
+|---|---|---|
+| `AI_MODEL_KEY` | 空 | 模型 API Key 的加密密钥（Base64 32 字节，可选）；配置后模型 API Key 密文入库 |
+| `AI_MAX_CONCURRENCY` / 超时等 | 系统设置页 | 以页面配置为准；模型不可用时自动降级为关键词检索 |
 
 ## 大屏
 
